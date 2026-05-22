@@ -1,0 +1,2541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of K M Tejamurthy, an AIML student specializing in embedded systems, robotics, and machine learning."
+    />
+    <title>K M Tejamurthy | Dashboard Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      /* Reset & Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 18px; /* Increased base font size */
+        width: 100%;
+        height: 100%;
+      }
+
+      body,
+      html {
+        font-family:
+          "Poppins", "Inter", sans-serif; /* Added Inter, Poppins first */
+        min-height: 100vh;
+        width: 100%;
+        overflow-x: hidden;
+        /* Dark Mode Base Colors */
+        color: #f1f1f1;
+        background-color: #0a0a23;
+        line-height: 1.8; /* Increased line height */
+        position: relative;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+
+      /* Video Background & Overlay */
+      #bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        object-fit: cover;
+        filter: brightness(0.2) blur(8px); /* Adjusted for new base */
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 35, 0.75); /* Adjusted for new base */
+        z-index: -1;
+      }
+
+      /* Navigation Bar */
+      #navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 3%; /* Increased padding */
+        background: rgba(10, 10, 35, 0.65); /* Darker, less transparent */
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(79, 195, 247, 0.2); /* Accent color border */
+        z-index: 1000;
+        transition:
+          top 0.3s ease-in-out,
+          background-color 0.3s ease;
+      }
+
+      .nav-logo {
+        font-size: 1.8rem; /* Increased logo size */
+        font-weight: bold;
+        color: #f1f1f1;
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: #4fc3f7; /* Accent color */
+      }
+
+      .navbar-right-group {
+        display: flex;
+        align-items: center;
+        gap: 2rem; /* Increased gap */
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 2rem; /* Increased gap */
+      }
+
+      .nav-links a {
+        color: #f1f1f1; /* Light text for dark mode */
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem; /* Increased font size */
+        padding: 0.5rem 0;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2.5px; /* Thicker underline */
+        bottom: -2px; /* Adjusted position */
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #4fc3f7; /* Accent color */
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #4fc3f7; /* Accent color */
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      /* Theme Switcher */
+      #theme-toggle-button {
+        background: none;
+        border: none;
+        color: #f1f1f1; /* Light icon for dark mode */
+        cursor: pointer;
+        font-size: 1.5rem; /* Increased icon size */
+        padding: 0.6rem; /* Increased padding */
+        border-radius: 50%;
+        transition:
+          color 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      #theme-toggle-button:hover {
+        color: #4fc3f7; /* Accent color */
+        background-color: rgba(79, 195, 247, 0.1); /* Accent color background */
+      }
+
+      .nav-toggle i {
+        width: 32px; /* Increased size */
+        height: 32px; /* Increased size */
+        color: #f1f1f1; /* Light icon for dark mode */
+      }
+
+      /* Main Content Area */
+      main {
+        padding-top: 85px; /* Adjusted for increased navbar height */
+      }
+
+      /* Hero Section */
+      #hero {
+        min-height: calc(100vh - 85px);
+        display: flex;
+        align-items: center;
+        justify-content: center; /* Center the .hero-content container */
+        padding: 4rem 5%;
+        position: relative;
+        overflow: hidden;
+        /* text-align: left; /* Removed from here, apply to .hero-text */
+      }
+
+      /* Removed name-slash specific styles as class is removed */
+      .name-slash {
+        /* This was for the old hero title, main-title is used now */
+        /* ... existing styles ... */
+        /* Consider removing or repurposing if not used */
+        display: none; /* Hide if not used */
+      }
+      .name-slash::after {
+        /* ... existing styles ... */
+        display: none; /* Hide if not used */
+      }
+
+      .main-title {
+        /* Styling for "Tejuu" */
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(3rem, 10vw, 5.5rem);
+        color: #f1f1f1;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        opacity: 1;
+        letter-spacing: 1px;
+      }
+
+      .subtitle {
+        /* Styling for "K M Tejamurthy" */
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(1.2rem, 4vw, 1.8rem); /* Responsive size */
+        color: #4fc3f7; /* Accent color */
+        margin-bottom: 2rem;
+        font-weight: 400;
+        /* animation: fadeInUp 1s ease-out 0.5s forwards; */ /* Re-enable later */
+        opacity: 1; /* Make sure it's visible */
+      }
+
+      .hero-content {
+        display: flex;
+        justify-content: space-between; /* Ensures text is left and visuals are right */
+        align-items: center;
+        width: 100%;
+        max-width: 1200px; /* Or your preferred max-width */
+        margin: 0 auto;
+        padding: 50px 20px; /* Adjust padding as needed */
+        gap: 20px; /* Adds space between text and image columns */
+      }
+
+      .hero-text {
+        flex: 1; /* Takes up available space */
+        max-width: 60%; /* Adjust as needed, ensures text doesn't get too wide */
+        text-align: left; /* Explicitly align text to the left */
+      }
+
+      .hero-text .main-title,
+      .hero-text .subtitle,
+      .hero-text .tagline,
+      .hero-text .about-intro,
+      .hero-text .resume-download-btn-container,
+      .hero-text .hero-contact-info {
+        text-align: left; /* Explicitly align these left */
+        margin-left: 0; /* Reset any auto margins that might center them */
+        margin-right: 0; /* Reset any auto margins that might center them */
+      }
+
+      .hero-text .resume-download-btn-container {
+        justify-content: flex-start; /* Align button to the left */
+      }
+
+      .hero-contact-info {
+        margin-top: 2rem; /* Increased margin */
+        display: flex;
+        flex-direction: column; /* Stack contact items */
+        gap: 0.8rem; /* Space between items */
+        align-items: flex-start; /* Align items to the left */
+      }
+
+      .hero-contact-info span,
+      .hero-contact-info span a {
+        display: inline-flex; /* Align icon and text */
+        align-items: center;
+        gap: 0.6rem; /* Space between icon and text */
+        font-size: 1.05rem; /* Slightly increased font size */
+        color: #d0d0d0; /* Light grey for dark mode */
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .hero-contact-info span a:hover {
+        color: #4fc3f7; /* Accent color on hover */
+      }
+
+      .hero-contact-info i {
+        color: #4fc3f7; /* Accent color for icons */
+        font-size: 1.2rem; /* Icon size */
+        width: 20px; /* Ensure consistent icon alignment */
+        text-align: center;
+      }
+
+      body.light-mode .hero-contact-info span,
+      body.light-mode .hero-contact-info span a {
+        color: #555555; /* Darker grey for light mode */
+      }
+
+      body.light-mode .hero-contact-info span a:hover {
+        color: #4fc3f7; /* Accent color on hover */
+      }
+
+      /* Removed #hero-logo styles as it's deleted from HTML */
+
+      .tagline {
+        font-size: clamp(1.1rem, 3vw, 1.6rem); /* Increased size */
+        color: #cccccc; /* Lighter grey for dark mode */
+        margin-bottom: 2rem; /* Increased margin */
+        font-weight: 300;
+      }
+
+      .about-intro {
+        font-size: clamp(1rem, 2.5vw, 1.25rem); /* Increased size */
+        margin-bottom: 2.5rem; /* Increased margin */
+        color: #d0d0d0; /* Light grey for dark mode */
+        text-align: center;
+        max-width: 700px; /* Control width */
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Resume Download Button */
+      .resume-download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem; /* Increased gap */
+        padding: 1rem 2.2rem; /* Increased padding */
+        background-color: #4fc3f7; /* Accent color */
+        color: #0a0a23; /* Base dark color for text */
+        text-decoration: none;
+        font-weight: 700; /* Bolder */
+        border-radius: 50px;
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        font-size: 1.1rem; /* Increased font size */
+        border: 1px solid transparent;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 2rem; /* Increased margin */
+      }
+
+      .resume-download-btn-container {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-top: 1rem; /* Spacing */
+      }
+
+      .resume-download-btn i {
+        font-size: 1.3rem; /* Increased icon size */
+      }
+
+      .resume-download-btn:hover {
+        background-color: #3aa9e0; /* Darker accent */
+        transform: translateY(-4px) scale(1.05); /* Enhanced hover effect */
+        box-shadow: 0 8px 18px rgba(79, 195, 247, 0.35); /* Accent color shadow */
+      }
+
+      /* General Content Section Styling */
+      .content-section {
+        padding: 5rem 5%;
+        max-width: 1300px;
+        margin: 4rem auto;
+        opacity: 1;
+        transform: translateY(0);
+        position: relative;
+        overflow: visible;
+        background: rgba(10, 10, 35, 0.45); /* Slightly increased opacity */
+        border-radius: 20px;
+        border: 1px solid rgba(79, 195, 247, 0.15); /* Slightly increased opacity */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Added subtle shadow to section box */
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem; /* Increased margin */
+        position: relative;
+      }
+
+      .section-header h2 {
+        font-family: "Poppins", "Roboto", sans-serif;
+        font-size: clamp(2.5rem, 6vw, 3.8rem); /* Increased size */
+        color: #f1f1f1; /* Light text for dark mode */
+        margin-bottom: 0.8rem; /* Increased margin */
+        display: inline-block;
+        position: relative;
+        padding-bottom: 0.8rem; /* Increased padding */
+        font-weight: 700;
+      }
+
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        width: 80px; /* Wider underline */
+        height: 4px; /* Thicker underline */
+        background-color: #4fc3f7; /* Accent color */
+        border-radius: 3px;
+      }
+
+      /* Skills Section */
+      /* New Skill Progress Bar Styles */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(320px, 1fr)
+        ); /* Wider cards */
+        gap: 40px; /* Increased gap */
+        max-width: 1300px; /* Increased max-width */
+        margin: 0 auto;
+        padding: 25px; /* Increased padding */
+      }
+
+      .skill-item {
+        background: rgba(20, 20, 45, 0.7); /* Darker, more distinct cards */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 18px; /* Slightly larger radius */
+        padding: 30px; /* Increased padding */
+        border: 1px solid rgba(79, 195, 247, 0.25); /* Accent border */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Softer shadow */
+        text-align: left;
+        opacity: 1;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .skill-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(79, 195, 247, 0.2);
+      }
+
+      .skill-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px; /* Increased margin */
+      }
+
+      .skill-info i {
+        font-size: 2.5rem; /* Increased icon size */
+        color: #4fc3f7; /* Accent color */
+        margin-right: 18px; /* Increased margin */
+        width: 35px;
+        text-align: center;
+      }
+
+      .skill-info h3 {
+        font-size: 1.5rem; /* Increased font size */
+        color: #f1f1f1; /* Light text */
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .progress-bar-container {
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.3); /* Darker background */
+        border-radius: 30px; /* More rounded */
+        height: 24px; /* Increased height */
+        overflow: hidden;
+        margin-bottom: 10px; /* Increased margin */
+        border: 1px solid rgba(79, 195, 247, 0.2); /* Accent border */
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        width: 0;
+        background-color: #4fc3f7; /* Accent color */
+        border-radius: 30px;
+        transition: width 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .skill-percentage {
+        display: block;
+        text-align: right;
+        font-size: 1rem; /* Increased font size */
+        color: #d0d0d0; /* Light grey */
+        font-weight: 600;
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(340px, 1fr)
+        ); /* Wider cards */
+        gap: 2.5rem; /* Increased gap */
+      }
+
+      .project-card {
+        background: rgba(20, 20, 45, 0.7); /* Darker, more distinct cards */
+        border-radius: 18px; /* Larger radius */
+        overflow: hidden;
+        border: 1px solid rgba(79, 195, 247, 0.25); /* Accent border */
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        cursor: pointer; /* Add cursor pointer to indicate clickable */
+      }
+
+      .project-card img {
+        width: 100%;
+        height: 220px; /* Increased height */
+        object-fit: cover;
+        transition: transform 0.4s ease; /* Ensure this is present */
+      }
+
+      .project-card:hover img {
+        transform: scale(1.08); /* Zoom effect on hover */
+      }
+
+      .project-card h3 {
+        font-family: "Poppins", "Roboto", sans-serif;
+        font-size: 1.6rem; /* Increased font size */
+        color: #4fc3f7; /* Accent color */
+        margin: 1.5rem 1.8rem 0.8rem; /* Adjusted margins */
+      }
+
+      .project-card p {
+        font-size: 1.05rem; /* Increased font size */
+        color: #d0d0d0; /* Light grey */
+        padding: 0 1.8rem 1.8rem; /* Adjusted padding */
+        flex-grow: 1;
+        line-height: 1.7;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(79, 195, 247, 0.25); /* Accent color shadow */
+      }
+
+      /* Events Section - Placeholder, will be Achievements Timeline */
+      /* ... existing styles ... */
+      /* Consider updating this section\'s styling to match new scheme if it\'s kept or adapted */
+
+      /* Contact Section */
+      /* ... existing styles ... */
+      /* Will be updated when form is added */
+
+      /* GitHub Repositories Section */
+      #github-repos {
+        padding: 80px 20px; /* Increased padding */
+        /* background-color: rgba(10, 10, 35, 0.8); */ /* Already handled by .content-section */
+      }
+
+      .repos-container {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(340px, 1fr)
+        ); /* Wider cards */
+        gap: 30px; /* Increased gap */
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .repo-card {
+        background: rgba(20, 20, 45, 0.75); /* Darker, distinct cards */
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 18px; /* Larger radius */
+        padding: 30px; /* Increased padding */
+        border: 1px solid rgba(79, 195, 247, 0.3); /* Accent border */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        color: #d0d0d0; /* Light grey */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .repo-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(79, 195, 247, 0.3); /* Accent shadow */
+        border-color: rgba(79, 195, 247, 0.6);
+      }
+
+      .repo-card h3 {
+        font-size: 1.5rem; /* Increased font size */
+        margin-bottom: 12px; /* Increased margin */
+        color: #4fc3f7; /* Accent color */
+      }
+
+      .repo-card h3 a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .repo-card h3 a:hover {
+        color: #6acfff; /* Lighter accent */
+      }
+
+      .repo-card p {
+        font-size: 1rem; /* Increased font size */
+        line-height: 1.7;
+        margin-bottom: 18px; /* Increased margin */
+        flex-grow: 1;
+      }
+
+      .repo-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem; /* Increased font size */
+        color: #b0b0b0; /* Lighter grey */
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(79, 195, 247, 0.2); /* Accent border */
+      }
+
+      .repo-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px; /* Increased gap */
+      }
+
+      .repo-meta i {
+        color: #4fc3f7; /* Accent color */
+        font-size: 1.1rem; /* Increased icon size */
+      }
+
+      .repo-link {
+        display: inline-block;
+        margin-top: auto;
+        padding: 10px 18px; /* Increased padding */
+        background-color: #4fc3f7; /* Accent color */
+        color: #0a0a23; /* Base dark for text */
+        text-decoration: none;
+        border-radius: 10px; /* Larger radius */
+        font-weight: 600; /* Bolder */
+        transition: background-color 0.3s ease;
+        text-align: center;
+        font-size: 0.95rem; /* Increased font size */
+      }
+
+      .repo-link:hover {
+        background-color: #3aa9e0; /* Darker accent */
+      }
+
+      .loading-repos,
+      .error-repos {
+        text-align: center;
+        font-size: 1.3rem; /* Increased font size */
+        color: #d0d0d0;
+        padding: 25px; /* Increased padding */
+        width: 100%;
+      }
+
+      /* Achievements Timeline Section - styles in style.css */
+
+      /* Light Mode Adjustments */
+      body.light-mode {
+        background-color: #ffffff; /* Light base */
+        color: #333333; /* Dark text */
+      }
+
+      body.light-mode #navbar {
+        background: rgba(245, 245, 250, 0.85); /* Light, slightly transparent */
+        border-bottom: 1px solid rgba(79, 195, 247, 0.3); /* Accent border */
+      }
+
+      body.light-mode #theme-toggle-button {
+        color: #333333; /* Dark icon */
+      }
+      body.light-mode #theme-toggle-button:hover {
+        color: #4fc3f7; /* Accent color */
+        background-color: rgba(79, 195, 247, 0.1);
+      }
+
+      body.light-mode .nav-logo {
+        color: #333333;
+      }
+      body.light-mode .nav-logo span {
+        color: #4fc3f7; /* Accent */
+      }
+
+      body.light-mode .overlay {
+        /* Less prominent overlay for light mode */
+        background: rgba(230, 240, 255, 0.3);
+      }
+
+      body.light-mode .main-title {
+        color: #222222; /* Darker for title */
+      }
+      body.light-mode .subtitle {
+        color: #4fc3f7; /* Accent remains */
+      }
+
+      body.light-mode .floating-circle {
+        box-shadow:
+          0 0 30px rgba(79, 195, 247, 0.25),
+          0 0 60px rgba(79, 195, 247, 0.15),
+          inset 0 0 20px rgba(79, 195, 247, 0.15);
+      }
+      /* Ensure pulseGlow animation for light mode uses appropriate shadow values if needed, or keep as is if subtle enough */
+
+      body.light-mode .tagline {
+        color: #555555;
+      }
+
+      body.light-mode .about-intro {
+        color: #444444;
+      }
+
+      body.light-mode .resume-download-btn {
+        background-color: #4fc3f7; /* Accent color */
+        color: #ffffff; /* White text for contrast on accent */
+        border: 1px solid #4fc3f7;
+      }
+
+      body.light-mode .resume-download-btn:hover {
+        background-color: #3aa9e0; /* Darker accent */
+        box-shadow: 0 8px 18px rgba(79, 195, 247, 0.3);
+      }
+
+      body.light-mode .nav-links a {
+        color: #333333; /* Dark text */
+      }
+
+      body.light-mode .nav-links a:hover,
+      body.light-mode .nav-links a.active {
+        color: #4fc3f7; /* Accent color */
+      }
+      body.light-mode .nav-links a::after {
+        background-color: #4fc3f7; /* Accent color */
+      }
+
+      body.light-mode .content-section {
+        background: rgba(
+          245,
+          249,
+          255,
+          0.7
+        ); /* Light background for sections */
+        border: 1px solid rgba(79, 195, 247, 0.2); /* Subtle accent border */
+      }
+
+      body.light-mode .section-header h2 {
+        color: #2c3e50; /* Darker heading */
+      }
+      body.light-mode .section-header h2::after {
+        background-color: #4fc3f7; /* Accent color */
+      }
+
+      body.light-mode .skill-item {
+        background: rgba(255, 255, 255, 0.8); /* Lighter cards */
+        border: 1px solid rgba(79, 195, 247, 0.3);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        color: #333333;
+      }
+      body.light-mode .skill-item:hover {
+        box-shadow: 0 12px 25px rgba(79, 195, 247, 0.2);
+      }
+      body.light-mode .skill-info i {
+        color: #4fc3f7; /* Accent */
+      }
+      body.light-mode .skill-info h3 {
+        color: #333333;
+      }
+      body.light-mode .progress-bar-container {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(79, 195, 247, 0.25);
+      }
+      body.light-mode .progress-bar-fill {
+        background-color: #4fc3f7; /* Accent */
+      }
+      body.light-mode .skill-percentage {
+        color: #555555;
+      }
+
+      body.light-mode .project-card {
+        background: rgba(255, 255, 255, 0.85); /* Lighter cards */
+        border: 1px solid rgba(79, 195, 247, 0.3);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        color: #333333;
+      }
+      body.light-mode .project-card:hover {
+        box-shadow: 0 12px 30px rgba(79, 195, 247, 0.2);
+      }
+      body.light-mode .project-card h3 {
+        color: #4fc3f7; /* Accent */
+      }
+      body.light-mode .project-card p {
+        color: #444444;
+      }
+
+      /* Light Mode for GitHub Repos */
+      body.light-mode .repo-card {
+        background: rgba(255, 255, 255, 0.9); /* Lighter glassmorphism */
+        border: 1px solid rgba(79, 195, 247, 0.35);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        color: #333333;
+      }
+
+      body.light-mode .repo-card:hover {
+        border-color: rgba(79, 195, 247, 0.5);
+        box-shadow: 0 12px 28px rgba(79, 195, 247, 0.25);
+      }
+
+      body.light-mode .repo-card h3 {
+        color: #4fc3f7; /* Accent */
+      }
+      body.light-mode .repo-card h3 a:hover {
+        color: #3aa9e0; /* Darker Accent */
+      }
+      body.light-mode .repo-card p {
+        color: #444444;
+      }
+      body.light-mode .repo-meta {
+        color: #666666;
+        border-top: 1px solid rgba(79, 195, 247, 0.25);
+      }
+      body.light-mode .repo-meta i {
+        color: #4fc3f7; /* Accent */
+      }
+      body.light-mode .repo-link {
+        background-color: #4fc3f7; /* Accent */
+        color: #ffffff; /* White text */
+      }
+      body.light-mode .repo-link:hover {
+        background-color: #3aa9e0; /* Darker Accent */
+      }
+
+      /* Contact Form Styles */
+      .contact-form {
+        max-width: 700px;
+        margin: 2.5rem auto; /* Increased margin */
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem; /* Increased gap */
+      }
+
+      .form-group {
+        width: 100%;
+      }
+
+      .contact-form input[type="text"],
+      .contact-form input[type="email"],
+      .contact-form textarea {
+        width: 100%;
+        padding: 1rem 1.2rem; /* Increased padding */
+        border-radius: 10px; /* Rounded corners */
+        border: 1px solid rgba(79, 195, 247, 0.4); /* Accent border */
+        background-color: rgba(10, 10, 35, 0.5); /* Dark, semi-transparent */
+        color: #f1f1f1; /* Light text */
+        font-size: 1.05rem; /* Increased font size */
+        font-family: "Poppins", sans-serif;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .contact-form input[type="text"]::placeholder,
+      .contact-form input[type="email"]::placeholder,
+      .contact-form textarea::placeholder {
+        color: #a0a0a0; /* Lighter placeholder */
+      }
+
+      .contact-form input[type="text"]:focus,
+      .contact-form input[type="email"]:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: #4fc3f7; /* Accent color on focus */
+        box-shadow: 0 0 10px rgba(79, 195, 247, 0.3); /* Accent glow */
+      }
+
+      .contact-form textarea {
+        resize: vertical;
+        min-height: 150px; /* Increased min-height */
+      }
+
+      .form-submit-btn {
+        padding: 1rem 2.5rem; /* Increased padding */
+        background-color: #4fc3f7; /* Accent color */
+        color: #0a0a23; /* Dark base text */
+        border: none;
+        border-radius: 50px; /* Pill shape */
+        cursor: pointer;
+        font-weight: 700; /* Bolder */
+        font-size: 1.15rem; /* Increased font size */
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem; /* Increased gap */
+        align-self: center; /* Center button if form is flex */
+      }
+
+      .form-submit-btn:hover {
+        background-color: #3aa9e0; /* Darker accent */
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(79, 195, 247, 0.35);
+      }
+
+      .form-submit-btn:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+        color: #666666;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .form-submit-btn .fa-spinner {
+        margin-right: 0.5em;
+      }
+
+      .form-submit-btn .fa-check-circle,
+      .form-submit-btn .fa-exclamation-circle {
+        margin-right: 0.5em;
+      }
+
+      /* Light Mode for Contact Form */
+      body.light-mode .contact-form input[type="text"],
+      body.light-mode .contact-form input[type="email"],
+      body.light-mode .contact-form textarea {
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.8
+        ); /* Light, semi-transparent */
+        color: #333333; /* Dark text */
+        border: 1px solid rgba(79, 195, 247, 0.5);
+      }
+
+      body.light-mode .contact-form input[type="text"]::placeholder,
+      body.light-mode .contact-form input[type="email"]::placeholder,
+      body.light-mode .contact-form textarea::placeholder {
+        color: #777777; /* Darker placeholder */
+      }
+
+      body.light-mode .contact-form input[type="text"]:focus,
+      body.light-mode .contact-form input[type="email"]:focus,
+      body.light-mode .contact-form textarea:focus {
+        border-color: #4fc3f7; /* Accent color */
+        box-shadow: 0 0 10px rgba(79, 195, 247, 0.25);
+      }
+
+      body.light-mode .form-submit-btn {
+        background-color: #4fc3f7; /* Accent color */
+        color: #ffffff; /* White text */
+      }
+
+      body.light-mode .form-submit-btn:hover {
+        background-color: #3aa9e0; /* Darker accent */
+        box-shadow: 0 6px 15px rgba(79, 195, 247, 0.3);
+      }
+
+      body.light-mode .form-submit-btn:disabled {
+        background-color: #e0e0e0;
+        color: #888888;
+      }
+
+      .contact-methods {
+        text-align: center;
+        margin-top: 3rem; /* Increased margin */
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem; /* Increased gap */
+        flex-wrap: wrap;
+      }
+
+      .contact-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem; /* Increased gap */
+        padding: 0.9rem 2rem; /* Increased padding */
+        border-radius: 50px; /* Pill shape */
+        text-decoration: none;
+        font-weight: 600; /* Bolder */
+        font-size: 1.05rem; /* Increased font size */
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        border: 1px solid transparent;
+      }
+
+      .contact-button i {
+        font-size: 1.2rem; /* Increased icon size */
+      }
+
+      .email-btn {
+        background-color: #4fc3f7; /* Accent */
+        color: #0a0a23; /* Dark base text */
+      }
+      .email-btn:hover {
+        background-color: #3aa9e0; /* Darker accent */
+        transform: translateY(-3px);
+        box-shadow: 0 5px 12px rgba(79, 195, 247, 0.3);
+      }
+
+      .github-btn {
+        background-color: #333; /* GitHub dark */
+        color: #f1f1f1; /* Light text */
+      }
+      .github-btn:hover {
+        background-color: #222; /* Darker GitHub */
+        transform: translateY(-3px);
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Light Mode for Contact Methods */
+      body.light-mode .email-btn {
+        background-color: #4fc3f7; /* Accent */
+        color: #ffffff; /* White text */
+      }
+      body.light-mode .email-btn:hover {
+        background-color: #3aa9e0; /* Darker accent */
+      }
+
+      body.light-mode .github-btn {
+        background-color: #f5f5f5; /* Light grey for GitHub */
+        color: #333; /* Dark text */
+        border: 1px solid #ddd;
+      }
+      body.light-mode .github-btn:hover {
+        background-color: #e0e0e0; /* Darker grey */
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 2.5rem 5%; /* Increased padding */
+        background: rgba(5, 5, 20, 0.85); /* Darker, slightly transparent */
+        color: #a0a0a0; /* Lighter grey */
+        font-size: 0.95rem; /* Increased font size */
+        border-top: 1px solid rgba(79, 195, 247, 0.15); /* Accent border */
+      }
+
+      footer p {
+        margin-bottom: 0.6rem; /* Increased margin */
+        line-height: 1.6;
+      }
+
+      /* Light Mode for Footer */
+      body.light-mode footer {
+        background: rgba(240, 245, 250, 0.9); /* Light background */
+        color: #666666; /* Darker grey */
+        border-top: 1px solid rgba(79, 195, 247, 0.2);
+      }
+
+      /* Project Modal Styles */
+      .modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 2000; /* Above everything */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.7); /* Darker overlay */
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex; /* Use flex to center content */
+      }
+
+      .modal-content {
+        background-color: #0f0f28; /* Dark base, slightly lighter than body */
+        margin: auto;
+        padding: 35px; /* Increased padding */
+        border: 1px solid rgba(79, 195, 247, 0.3); /* Accent border */
+        border-radius: 18px; /* Larger radius */
+        width: 90%;
+        max-width: 700px; /* Increased max-width */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        position: relative;
+        animation: modalOpen 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+        color: #f1f1f1; /* Light text */
+      }
+
+      @keyframes modalOpen {
+        from {
+          transform: scale(0.8) translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-close-btn {
+        color: #aaa;
+        position: absolute;
+        top: 18px; /* Adjusted position */
+        right: 28px; /* Adjusted position */
+        font-size: 2.2rem; /* Increased size */
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+
+      .modal-close-btn:hover,
+      .modal-close-btn:focus {
+        color: #4fc3f7; /* Accent color */
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      #modal-project-image {
+        width: 100%;
+        max-height: 350px; /* Increased max height */
+        object-fit: cover;
+        border-radius: 12px; /* Larger radius */
+        margin-bottom: 25px; /* Increased margin */
+        border: 1px solid rgba(79, 195, 247, 0.2);
+      }
+
+      #modal-project-title {
+        font-family: "Poppins", sans-serif;
+        font-size: 2rem; /* Increased font size */
+        color: #4fc3f7; /* Accent color */
+        margin-bottom: 15px; /* Increased margin */
+      }
+
+      #modal-project-description {
+        font-size: 1.1rem; /* Increased font size */
+        line-height: 1.8;
+        color: #d0d0d0; /* Light grey */
+        margin-bottom: 25px; /* Increased margin */
+      }
+
+      /* Light Mode for Modal */
+      body.light-mode .modal-content {
+        background-color: #fdfdfd; /* Very light base */
+        border: 1px solid rgba(79, 195, 247, 0.4);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        color: #333333; /* Dark text */
+      }
+
+      body.light-mode .modal-close-btn {
+        color: #777;
+      }
+      body.light-mode .modal-close-btn:hover,
+      body.light-mode .modal-close-btn:focus {
+        color: #4fc3f7; /* Accent color */
+      }
+
+      body.light-mode #modal-project-image {
+        border: 1px solid rgba(79, 195, 247, 0.3);
+      }
+
+      body.light-mode #modal-project-title {
+        color: #4fc3f7; /* Accent color */
+      }
+
+      body.light-mode #modal-project-description {
+        color: #444444; /* Darker grey */
+      }
+
+      /* General Animation Classes */
+      .animate-fadeInUp {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      .animate-popIn {
+        animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      .hidden-initially {
+        opacity: 0;
+        transform: translateY(20px); /* Initial state for fadeInUp */
+      }
+
+      .visible {
+        /* Class to ensure visibility after animation if needed */
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        80% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Hero Image Specific Animations */
+      .hero-image-container {
+        flex-shrink: 0; /* Prevents shrinking if text content is too long */
+        position: relative; /* For potential future pseudo-elements or absolute positioning inside */
+        /* Removed width/height here, will be on img */
+      }
+
+      .hero-profile-img {
+        width: 320px; /* Increased size */
+        height: 320px; /* Increased size, square */
+        object-fit: cover;
+        border-radius: 25px; /* Rounded square corners */
+        border: 4px solid rgba(79, 195, 247, 0.5); /* Accent border */
+        box-shadow: 0 10px 30px rgba(79, 195, 247, 0.25); /* Accent shadow */
+        animation: floatUpDownImage 4s ease-in-out infinite; /* Floating animation */
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .hero-profile-img:hover {
+        transform: scale(1.05); /* Slight zoom on hover */
+        box-shadow: 0 15px 40px rgba(79, 195, 247, 0.35);
+      }
+
+      @keyframes floatUpDownImage {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        } /* Adjust vertical movement */
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .hero-content {
+          padding: 40px 15px;
+        }
+        .hero-text {
+          max-width: 55%;
+        }
+        .hero-profile-img {
+          width: 280px;
+          height: 280px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        html {
+          font-size: 17px;
+        }
+        #navbar {
+          padding: 1rem 2.5%;
+        }
+        .nav-links {
+          gap: 1.5rem;
+        }
+        .nav-links a {
+          font-size: 1rem;
+        }
+        .navbar-right-group {
+          gap: 1.5rem;
+        }
+
+        .hero-content {
+          flex-direction: column-reverse; /* Stack image above text on medium screens */
+          text-align: center; /* Center align content when stacked */
+          gap: 30px;
+        }
+        .hero-text {
+          max-width: 100%; /* Full width when stacked */
+          text-align: center; /* Center text content */
+        }
+        .hero-text .main-title,
+        .hero-text .subtitle,
+        .hero-text .tagline,
+        .hero-text .about-intro,
+        .hero-text .hero-contact-info {
+          text-align: center; /* Ensure these are centered */
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero-text .resume-download-btn-container {
+          justify-content: center; /* Center the button */
+        }
+        .hero-contact-info {
+          align-items: center; /* Center contact items */
+        }
+
+        .hero-profile-img {
+          width: 250px; /* Adjust size */
+          height: 250px;
+          margin-bottom: 2rem; /* Space below image when stacked */
+        }
+
+        .content-section {
+          padding: 4rem 3%;
+          margin: 3rem auto;
+        }
+        .section-header h2 {
+          font-size: clamp(2.2rem, 5vw, 3.2rem);
+        }
+
+        .skills-container,
+        .projects-grid,
+        .repos-container {
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 25px;
+        }
+        .skill-item,
+        .project-card,
+        .repo-card {
+          padding: 25px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        html {
+          font-size: 16px;
+        }
+        main {
+          padding-top: 75px;
+        } /* Adjust for potentially smaller navbar */
+        #hero {
+          padding: 3rem 3%;
+        }
+
+        .nav-links {
+          display: none; /* Hide for toggle */
+          position: absolute;
+          top: 100%; /* Position below navbar */
+          left: 0;
+          width: 100%;
+          background: rgba(
+            10,
+            10,
+            35,
+            0.95
+          ); /* Darker, more opaque for mobile menu */
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          flex-direction: column;
+          align-items: center;
+          padding: 1.5rem 0;
+          border-top: 1px solid rgba(79, 195, 247, 0.2);
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .nav-links li {
+          width: 100%;
+          text-align: center;
+        }
+        .nav-links a {
+          display: block;
+          padding: 1rem 0;
+          width: 100%;
+          font-size: 1.1rem; /* Slightly larger for mobile tap */
+        }
+        .nav-links a::after {
+          display: none;
+        } /* Remove underline for mobile menu items */
+        .nav-links a:hover,
+        .nav-links a.active {
+          background-color: rgba(
+            79,
+            195,
+            247,
+            0.1
+          ); /* Subtle hover/active background */
+          color: #4fc3f7;
+        }
+
+        .nav-toggle {
+          display: block;
+          cursor: pointer;
+          font-size: 1.5rem;
+        }
+        .nav-toggle i {
+          color: #f1f1f1;
+        } /* Ensure icon is visible */
+
+        body.light-mode .nav-links {
+          background: rgba(
+            245,
+            249,
+            255,
+            0.98
+          ); /* Light background for mobile menu */
+          border-top: 1px solid rgba(79, 195, 247, 0.3);
+        }
+        body.light-mode .nav-links a {
+          color: #333;
+        }
+        body.light-mode .nav-links a:hover,
+        body.light-mode .nav-links a.active {
+          background-color: rgba(79, 195, 247, 0.1);
+          color: #4fc3f7;
+        }
+        body.light-mode .nav-toggle i {
+          color: #333;
+        }
+
+        .hero-profile-img {
+          width: 220px;
+          height: 220px;
+        }
+
+        .skills-container,
+        .projects-grid,
+        .repos-container {
+          grid-template-columns: 1fr; /* Single column on small screens */
+          gap: 20px;
+        }
+        .skill-item,
+        .project-card,
+        .repo-card {
+          padding: 20px;
+        }
+        .project-card img {
+          height: 200px;
+        }
+
+        .timeline-container::before {
+          left: 22px;
+          transform: none;
+        }
+        .timeline-item,
+        .timeline-item:nth-child(odd),
+        .timeline-item:nth-child(even) {
+          width: 100%;
+          left: 0;
+          padding-left: 60px;
+          padding-right: 10px;
+          text-align: left;
+        }
+        .timeline-item:nth-child(odd) .timeline-icon,
+        .timeline-item:nth-child(even) .timeline-icon {
+          left: 0px;
+          right: auto;
+          width: 40px;
+          height: 40px;
+          font-size: 1rem;
+        }
+
+        .modal-content {
+          width: 95%;
+          padding: 25px;
+        }
+        #modal-project-title {
+          font-size: 1.6rem;
+        }
+        #modal-project-description {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        html {
+          font-size: 15px;
+        }
+        #navbar {
+          padding: 0.8rem 2%;
+        }
+        .nav-logo {
+          font-size: 1.5rem;
+        }
+        .navbar-right-group {
+          gap: 1rem;
+        }
+        #theme-toggle-button {
+          font-size: 1.3rem;
+          padding: 0.5rem;
+        }
+
+        .hero-profile-img {
+          width: 180px;
+          height: 180px;
+        }
+        .main-title {
+          font-size: clamp(2.5rem, 10vw, 4rem);
+        }
+        .subtitle {
+          font-size: clamp(1rem, 4vw, 1.5rem);
+        }
+        .tagline {
+          font-size: clamp(1rem, 3vw, 1.3rem);
+        }
+        .resume-download-btn {
+          padding: 0.8rem 1.8rem;
+          font-size: 1rem;
+        }
+
+        .section-header h2 {
+          font-size: clamp(1.8rem, 5vw, 2.5rem);
+        }
+        .content-section {
+          padding: 3rem 2%;
+        }
+
+        .contact-form {
+          gap: 1.2rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+          padding: 0.9rem 1rem;
+          font-size: 1rem;
+        }
+        .form-submit-btn {
+          padding: 0.9rem 2rem;
+          font-size: 1rem;
+        }
+        .contact-methods {
+          gap: 1rem;
+        }
+        .contact-button {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.95rem;
+        }
+
+        footer {
+          padding: 2rem 3%;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Ensure nav-toggle is hidden on larger screens */
+      .nav-toggle {
+        display: none; /* Hidden by default, shown in @media query */
+      }
+      @media (max-width: 768px) {
+        .nav-toggle {
+          display: block; /* Show on smaller screens */
+        }
+      }
+
+      /* Additional style for section background images (if any) */
+      .section-bg-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1; /* Behind content */
+        opacity: 0.05; /* Very subtle */
+        border-radius: inherit; /* Inherit border-radius from parent .content-section */
+        filter: grayscale(80%) brightness(0.7);
+      }
+
+      body.light-mode .section-bg-image {
+        opacity: 0.07;
+        filter: grayscale(50%) brightness(1.1);
+      }
+
+      /* Ensure hero section text is always visible over video/overlay */
+      #hero .hero-content {
+        z-index: 1; /* Above overlay and video */
+        position: relative; /* Needed for z-index to work */
+      }
+
+      /* Fix for potential scrollbar issue on html/body if content overflows slightly */
+      body {
+        /* overflow-x: hidden; /* Already set, but ensure it's effective */
+      }
+
+      /* Ensure that the hero section's content is not affected by the overlay's z-index */
+      #hero > * {
+        position: relative; /* This ensures direct children of hero are above the overlay if needed */
+        z-index: 2; /* Higher than overlay */
+      }
+      #bg-video {
+        z-index: -2;
+      }
+      .overlay {
+        z-index: -1;
+      }
+
+      /* Final check on visibility for body elements */
+    </style>
+    <!--
+    Deployment Instructions:
+    1. Ensure all local paths for images (like `../photos/tejuu3.webp`) and other assets (like `new_background.mp4`, `resume.pdf`) are correct relative to this `index.html` file if you move it.
+       If deploying to a platform like GitHub Pages, Vercel, Netlify, etc.:
+       - Update asset paths: For GitHub Pages, if this is in a repository named `my-portfolio`, paths might become `/my-portfolio/photos/tejuu3.webp`.
+       - For `new_background.mp4`, ensure it's uploaded and the path in the inline style for `#hero` is updated accordingly.
+       - For `resume.pdf`, ensure it's uploaded and the `href` in the download button is updated.
+    2. If using EmailJS:
+       - Make sure you have created an EmailJS account (emailjs.com).
+       - Create a new service and connect your email provider.
+       - Create a new email template.
+       - Update `YOUR_USER_ID`, `YOUR_SERVICE_ID`, and `YOUR_TEMPLATE_ID` in the inline JavaScript (or the original `script.js` if you keep it separate) with your actual EmailJS credentials.
+    3. Test the contact form thoroughly after deployment.
+    4. For a custom domain, configure DNS settings with your domain registrar and hosting platform.
+    5. Minify HTML, CSS, and JS for better performance (optional, but recommended for production). Many online tools or build processes can do this.
+    -->
+  </head>
+  <body>
+    <!-- Video Background -->
+    <video autoplay muted loop id="bg-video">
+      <source src="..\new_background.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="overlay"></div>
+
+    <nav id="navbar">
+      <div class="nav-logo">
+        <a href="#hero">Tejuu</a>
+        <!-- Can be replaced by a small logo image if preferred -->
+      </div>
+      <div class="navbar-right-group">
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <!-- UPDATED LINK -->
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="theme-switcher">
+          <button id="theme-toggle-button">
+            <i class="fas fa-sun"></i>
+            <!-- Sun icon for light mode -->
+          </button>
+        </div>
+        <div class="nav-toggle" id="nav-toggle-button">
+          <i class="fas fa-bars"></i>
+          <!-- Replaced menu icon -->
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section (incorporating About Me) -->
+      <section id="hero" class="full-page-section">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 class="main-title">Tejuu</h1>
+            <!-- UPDATED Main Title, removed name-slash -->
+            <p class="subtitle">K M Tejamurthy</p>
+            <!-- Added Subtitle -->
+            <p class="tagline">AIML Student | Maker | Innovator</p>
+            <p class="about-intro">
+              AI & Machine Learning Student | Robotics Enthusiast | Innovator
+            </p>
+            <div class="resume-download-btn-container">
+              <a
+                href="resume.pdf"
+                download="KM_Tejamurthy_Resume.pdf"
+                class="resume-download-btn"
+              >
+                <i class="fas fa-download"></i> Download Resume
+              </a>
+            </div>
+            <div class="hero-contact-info">
+              <span
+                ><i class="fas fa-envelope"></i> tejamurthykm@gmail.com</span
+              >
+              <span
+                ><i class="fas fa-graduation-cap"></i> B.E in AIML, Shetty
+                Institute of Technology</span
+              >
+              <span
+                ><a
+                  href="https://github.com/tejuu15"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><i class="fab fa-github"></i> @tejuu15</a
+                ></span
+              >
+              <!-- Add LinkedIn if available -->
+              <!-- <span><a href="YOUR_LINKEDIN_PROFILE_URL" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a></span> -->
+            </div>
+          </div>
+          <div class="hero-visuals-right">
+            <!-- NEW container for image -->
+            <div class="hero-image-container">
+              <img
+                src="../photos/tejuu4.webp"
+                alt="K M Tejamurthy"
+                class="hero-profile-img"
+              />
+              <!-- UPDATED IMAGE SOURCE -->
+            </div>
+            <!-- Removed floating-circle div -->
+          </div>
+        </div>
+        <!-- Removed original floating-circle div from here if it existed outside hero-content -->
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="content-section">
+        <div class="section-header">
+          <img
+            src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c2tpbGxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=400&q=60"
+            alt="Skills Visual"
+            class="section-bg-image"
+          />
+          <h2>My Skillset</h2>
+        </div>
+        <div class="skills-container">
+          <!-- Changed from skills-grid -->
+          <!-- Skills will be structured here with progress bars -->
+          <div class="skill-item animate-fadeInUp">
+            <div class="skill-info">
+              <i class="fas fa-microchip"></i>
+              <h3>Raspberry Pi</h3>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-percentage="90"></div>
+            </div>
+            <span class="skill-percentage">0%</span>
+          </div>
+          <div class="skill-item animate-fadeInUp">
+            <div class="skill-info">
+              <i class="fas fa-cogs"></i>
+              <h3>Arduino</h3>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-percentage="85"></div>
+            </div>
+            <span class="skill-percentage">0%</span>
+          </div>
+          <div class="skill-item animate-fadeInUp">
+            <div class="skill-info">
+              <i class="fas fa-wifi"></i>
+              <h3>ESP32 / ESP8266 (IoT)</h3>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-percentage="80"></div>
+            </div>
+            <span class="skill-percentage">0%</span>
+          </div>
+          <div class="skill-item animate-fadeInUp">
+            <div class="skill-info">
+              <i class="fas fa-brain"></i>
+              <!-- Changed icon for ML -->
+              <h3>Machine Learning</h3>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-percentage="75"></div>
+            </div>
+            <span class="skill-percentage">0%</span>
+          </div>
+          <div class="skill-item animate-fadeInUp">
+            <div class="skill-info">
+              <i class="fas fa-code"></i>
+              <h3>HTML, CSS, JS</h3>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-percentage="90"></div>
+            </div>
+            <span class="skill-percentage">0%</span>
+          </div>
+          <div class="skill-item animate-fadeInUp">
+            <div class="skill-info">
+              <i class="fab fa-python"></i>
+              <!-- Icon for Python -->
+              <h3>Python</h3>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-percentage="85"></div>
+            </div>
+            <span class="skill-percentage">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="content-section">
+        <div class="section-header">
+          <img
+            src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHByb2plY3RzfGVufDB8fDB8fHww&auto=format&fit=crop&w=400&q=60"
+            alt="Projects Visual"
+            class="section-bg-image"
+          />
+          <h2>Featured Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1581091226809-1c0fee71631d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8b2JqZWN0JTIwZGV0ZWN0aW9ufGVufDB8fDB8fHww&auto=format&fit=crop&w=300&q=60"
+              alt="Object Detection"
+            />
+            <h3>Object Detection System</h3>
+            <p>A system to identify and classify objects in real-time.</p>
+          </div>
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3BlZWNoJTIwcmVjb2duaXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=300&q=60"
+              alt="Speech Recognition"
+            />
+            <h3>Speech Recognition Module</h3>
+            <p>Module for converting spoken language into text.</p>
+          </div>
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1526040048594-f7ce8eb8b739?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2hhdGJvdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=300&q=60"
+              alt="Talking Bot"
+            />
+            <h3>Talking Bot</h3>
+            <p>An interactive conversational AI agent.</p>
+          </div>
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bmFtYXN0ZSUyMGJvdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=300&q=60"
+              alt="Namaste Bot"
+            />
+            <h3>Namaste Bot</h3>
+            <p>A culturally aware greeting robot.</p>
+          </div>
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1535378620177-8103c970c6b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cm9ib3QlMjBmb2xsb3dpbmclMjBsaW5lfGVufDB8fDB8fHww&auto=format&fit=crop&w=300&q=60"
+              alt="Line Following Robot"
+            />
+            <h3>Line Following Robot</h3>
+            <p>Autonomous robot that follows a designated path.</p>
+          </div>
+          <div class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1604509504975-979039d50980?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWF6ZSUyMHJvYm90fGVufDB8fDB8fHww&auto=format&fit=crop&w=300&q=60"
+              alt="Maze Solver Bot"
+            />
+            <h3>Maze Solver Bot</h3>
+            <p>A robot capable of navigating and solving mazes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements Section (Previously Events) -->
+      <section id="achievements" class="content-section">
+        <div class="section-header">
+          <img
+            src="https://images.unsplash.com/photo-1568226127831-4a605762278d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YWNoaWV2ZW1lbnRzfGVufDB8fDB8fHww&auto=format&fit=crop&w=400&q=60"
+            alt="Achievements Visual"
+            class="section-bg-image"
+          />
+          <h2>My Achievements</h2>
+        </div>
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">March 2024</span>
+              <h3>TECHX - 1st Prize</h3>
+              <p>
+                Led team to first place with an innovative AI-driven robotics
+                project. Event held at Main Auditorium.
+              </p>
+              <img
+                src="../photos/techx.jpeg"
+                alt="TECHX 1st Prize"
+                class="timeline-image"
+                style="
+                  display: block;
+                  width: 100%;
+                  height: 400px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  margin-top: 14px;
+                  border: 1px solid rgba(79, 195, 247, 0.2);
+                "
+              />
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">December 2023</span>
+              <h3>Make for Mysore - Participant</h3>
+              <p>
+                Developed a smart city solution prototype focusing on waste
+                management at Mysore Innovation Hub.
+              </p>
+              <img
+                src="../photos/makefor mysore.jpeg"
+                alt="Make for Mysore"
+                class="timeline-image"
+                style="
+                  display: block;
+                  width: 100%;
+                  height: 400px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  margin-top: 14px;
+                  border: 1px solid rgba(79, 195, 247, 0.2);
+                "
+              />
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">August 2023</span>
+              <h3>Inter-College Tech Meet - 1st Place</h3>
+              <p>
+                Won first place in the robotics challenge with a line-following
+                maze solver at Raja Rajeshwari College.
+              </p>
+              <img
+                src="../photos/intercollege.jpeg"
+                alt="Inter-College Tech Meet"
+                class="timeline-image"
+                style="display:block; width:100%; height:400px; object-fit:cover; border-radius:10px; margin-top:14px; border:1px solid rgba(79,195,247,0.2);"
+              />
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">June 2023</span>
+              <h3>National Level Symposium - Participant</h3>
+              <p>
+                Presented a paper on the applications of machine learning in
+                agriculture at Presidency College.
+              </p>
+              <img
+                src="../photos/national.jpeg"
+                alt="National Level Symposium"
+                class="timeline-image"
+                style="
+                  display: block;
+                  width: 100%;
+                  height: 400px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  margin-top: 14px;
+                  border: 1px solid rgba(79, 195, 247, 0.2);
+              />
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">April 2023</span>
+              <h3>Technova Fest - 1st & 2nd Prizes</h3>
+              <p>
+                Achieved 1st in Robo War and 2nd in Project Expo for innovative
+                designs at Shetty Institute of Tech.
+              </p>
+              <img
+                src="../photos/technova.jpeg"
+                alt="Technova Fest"
+                class="timeline-image"
+                style="
+                  display: block;
+                  width: 100%;
+                  height: 400px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  margin-top: 14px;
+                  border: 1px solid rgba(79, 195, 247, 0.2);
+                "
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GitHub Repositories Section -->
+      <section id="github-repos" class="content-section">
+        <div class="section-header">
+          <img
+            src="https://images.unsplash.com/photo-1619410283995-43d9134e7656?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Z2l0aHVifGVufDB8fDB8fHww&auto=format&fit=crop&w=400&q=60"
+            alt="GitHub Repositories Visual"
+            class="section-bg-image"
+          />
+          <h2>My GitHub Repositories</h2>
+        </div>
+        <div class="repos-container">
+          <!-- Repositories will be loaded here by JavaScript -->
+          <p class="loading-repos">Loading repositories...</p>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="content-section">
+        <div class="section-header">
+          <img
+            src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29udGFjdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=400&q=60"
+            alt="Contact Visual"
+            class="section-bg-image"
+          />
+          <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-content">
+          <p>
+            I'm always open to discussing new projects, creative ideas, or
+            opportunities to be part of something amazing. Feel free to reach
+            out!
+          </p>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your Name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                placeholder="Your Message"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit-btn">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+
+          <div class="contact-methods">
+            <a
+              href="mailto:tejamurthykm@gmail.com"
+              class="contact-button email-btn"
+              ><i class="fas fa-envelope"></i> Email Me</a
+            >
+            <a
+              href="https://github.com/tejuu15"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-button github-btn"
+              ><i class="fab fa-github"></i> GitHub</a
+            >
+            <!-- Add LinkedIn: <a href="#" class="contact-button linkedin-btn"><i class="fab fa-linkedin"></i> LinkedIn</a> -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 K M Tejamurthy. All rights reserved.</p>
+      <p>Inspired by modern dashboard designs.</p>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close-btn">&times;</span>
+        <img src="" alt="Project Image" id="modal-project-image" />
+        <h3 id="modal-project-title"></h3>
+        <p id="modal-project-description"></p>
+        <!-- Optional: Add a link to the live project or repo -->
+        <!-- <a href="#" id="modal-project-link" target="_blank" class="btn btn-primary">View Project</a> -->
+      </div>
+    </div>
+
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <!-- Added EmailJS SDK -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Single declaration of common variables
+        const navToggleButton = document.getElementById("nav-toggle-button");
+        const navLinksContainer = document.querySelector(".nav-links"); // Renamed to avoid conflict if 'navLinks' is used for items
+        const navbar = document.getElementById("navbar");
+        const navLinkItems = document.querySelectorAll(".nav-links a");
+        const sections = document.querySelectorAll("main section");
+        const body = document.body; // Declared once
+        const themeToggleButton = document.getElementById(
+          "theme-toggle-button",
+        ); // Declared once
+        const themeIcon = themeToggleButton
+          ? themeToggleButton.querySelector("i")
+          : null; // Declared once, check if button exists
+
+        let lastScrollTop = 0; // Declared once
+
+        // Toggle mobile navigation
+        function setupMobileMenu() {
+          if (navToggleButton && navLinksContainer) {
+            navToggleButton.addEventListener("click", () => {
+              navLinksContainer.classList.toggle("active");
+              const icon = navToggleButton.querySelector("i");
+              if (navLinksContainer.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+              } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            });
+          }
+        }
+
+        // Smooth scroll for nav links and close mobile menu on click
+        function setupSmoothScroll() {
+          navLinkItems.forEach((link) => {
+            link.addEventListener("click", function (e) {
+              if (this.hash !== "") {
+                e.preventDefault();
+                const hash = this.hash;
+                const targetElement = document.querySelector(hash);
+                if (targetElement) {
+                  const offsetTop =
+                    targetElement.offsetTop - navbar.offsetHeight;
+                  window.scrollTo({
+                    top: offsetTop,
+                    behavior: "smooth",
+                  });
+                }
+              }
+              if (
+                navLinksContainer &&
+                navLinksContainer.classList.contains("active")
+              ) {
+                navLinksContainer.classList.remove("active");
+                if (navToggleButton) {
+                  const icon = navToggleButton.querySelector("i");
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+        }
+
+        // Active link highlighting on scroll
+        function highlightActiveLink() {
+          let currentSectionId = "";
+          const scrollPosition =
+            window.pageYOffset ||
+            document.documentElement.scrollTop ||
+            document.body.scrollTop;
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop - navbar.offsetHeight - 50;
+            const sectionBottom = sectionTop + section.offsetHeight;
+
+            if (
+              scrollPosition >= sectionTop &&
+              scrollPosition < sectionBottom
+            ) {
+              currentSectionId = section.getAttribute("id");
+            }
+          });
+
+          navLinkItems.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${currentSectionId}`) {
+              link.classList.add("active");
+            }
+          });
+        }
+
+        // Navbar hide/show on scroll
+        function setupNavbarScrollBehavior() {
+          window.addEventListener("scroll", () => {
+            let scrollTop =
+              window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > navbar.offsetHeight) {
+              navbar.style.top = `-${navbar.offsetHeight}px`;
+            } else {
+              navbar.style.top = "0";
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+
+            highlightActiveLink(); // Call highlight here as it depends on scroll
+          });
+        }
+
+        // Theme switcher logic
+        function setupThemeToggle() {
+          if (!themeToggleButton || !themeIcon) return;
+
+          const applyTheme = (theme) => {
+            if (theme === "light") {
+              body.classList.add("light-mode");
+              themeIcon.classList.remove("fa-sun");
+              themeIcon.classList.add("fa-moon");
+              localStorage.setItem("theme", "light");
+            } else {
+              body.classList.remove("light-mode");
+              themeIcon.classList.remove("fa-moon");
+              themeIcon.classList.add("fa-sun");
+              localStorage.setItem("theme", "dark");
+            }
+          };
+
+          const savedTheme = localStorage.getItem("theme") || "dark";
+          applyTheme(savedTheme);
+
+          themeToggleButton.addEventListener("click", () => {
+            if (body.classList.contains("light-mode")) {
+              applyTheme("dark");
+            } else {
+              applyTheme("light");
+            }
+          });
+        }
+
+        // GitHub Repositories Fetching
+        async function fetchGitHubRepos() {
+          const username = "tejuu15";
+          const reposContainer = document.querySelector(".repos-container");
+          const loadingMessage = document.querySelector(".loading-repos");
+
+          if (!reposContainer) return; // Exit if container not found
+
+          try {
+            const response = await fetch(
+              `https://api.github.com/users/${username}/repos?sort=updated&direction=desc`,
+            );
+            if (!response.ok) {
+              throw new Error(`GitHub API error: ${response.status}`);
+            }
+            const repos = await response.json();
+
+            if (loadingMessage) {
+              loadingMessage.remove();
+            }
+
+            if (repos.length === 0) {
+              reposContainer.innerHTML =
+                '<p class="error-repos">No repositories found.</p>';
+              return;
+            }
+
+            const nonForkRepos = repos.filter((repo) => !repo.fork);
+            const displayedRepos = nonForkRepos.slice(0, 6);
+
+            displayedRepos.forEach((repo) => {
+              const repoCard = document.createElement("div");
+              repoCard.classList.add("repo-card", "animate-popIn");
+              const language = repo.language ? repo.language : "N/A";
+              const description = repo.description
+                ? repo.description
+                : "No description available.";
+
+              repoCard.innerHTML = `
+                    <h3><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a></h3>
+                    <p>${description}</p>
+                    <div class="repo-meta">
+                        <span><i class="fas fa-star"></i> ${repo.stargazers_count}</span>
+                        <span><i class="fas fa-code-branch"></i> ${repo.forks_count}</span>
+                        <span><i class="fas fa-circle" style="color: ${getLanguageColor(language)};"></i> ${language}</span>
+                    </div>
+                    <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="repo-link">View on GitHub</a>
+                `;
+              reposContainer.appendChild(repoCard);
+            });
+          } catch (error) {
+            console.error("Failed to fetch GitHub repositories:", error);
+            if (loadingMessage) loadingMessage.remove();
+            reposContainer.innerHTML =
+              '<p class="error-repos">Could not load repositories. Please try again later.</p>';
+          }
+        }
+
+        // Helper function to get a color for a language
+        function getLanguageColor(language) {
+          const colors = {
+            JavaScript: "#f1e05a",
+            Python: "#3572A5",
+            HTML: "#e34c26",
+            CSS: "#563d7c",
+            Java: "#b07219",
+            TypeScript: "#2b7489",
+            "C++": "#f34b7d",
+            C: "#555555",
+            Shell: "#89e051",
+            Ruby: "#701516",
+            Go: "#00ADD8",
+            PHP: "#4F5D95",
+          };
+          return colors[language] || "#cccccc";
+        }
+
+        // Animate Skill Progress Bars on Scroll
+        function animateSkillBars() {
+          const skillItems = document.querySelectorAll(".skill-item");
+          if (skillItems.length === 0) return;
+
+          const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.3,
+          };
+          const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const progressBarFill =
+                  entry.target.querySelector(".progress-bar-fill");
+                const skillPercentageSpan =
+                  entry.target.querySelector(".skill-percentage");
+                const targetPercentage = parseInt(
+                  progressBarFill.getAttribute("data-percentage"),
+                );
+
+                progressBarFill.style.width = `${targetPercentage}%`;
+                let currentPercentage = 0;
+                const increment = targetPercentage / 100;
+                const interval = setInterval(() => {
+                  currentPercentage += increment;
+                  if (currentPercentage >= targetPercentage) {
+                    currentPercentage = targetPercentage;
+                    clearInterval(interval);
+                  }
+                  skillPercentageSpan.textContent = `${Math.round(currentPercentage)}%`;
+                }, 15);
+
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, observerOptions);
+          skillItems.forEach((item) => observer.observe(item));
+        }
+
+        // Animate Timeline Items on Scroll
+        function animateTimelineItems() {
+          const timelineItems = document.querySelectorAll(".timeline-item");
+          if (timelineItems.length === 0) return;
+
+          const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.2,
+          };
+          const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, observerOptions);
+          timelineItems.forEach((item) => observer.observe(item));
+        }
+
+        // General Content Section Animation on Scroll
+        function animateSectionsOnScroll() {
+          const contentSections = document.querySelectorAll(
+            "main section.content-section",
+          );
+          if (contentSections.length === 0) return;
+
+          contentSections.forEach((section) => {
+            section.classList.add("hidden-initially"); // Add this class to hide before animation
+          });
+
+          const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.1,
+          };
+          const observer = new IntersectionObserver((entries, observer) => {
+            // Added observer to args
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("animate-fadeInUp", "visible"); // Use fadeInUp and ensure visible
+                entry.target.classList.remove("hidden-initially"); // Remove helper class
+                observer.unobserve(entry.target); // Unobserve after animation
+              }
+            });
+          }, observerOptions);
+          contentSections.forEach((section) => observer.observe(section));
+        }
+
+        // Project Modal Functionality
+        function setupProjectModal() {
+          const projectCards = document.querySelectorAll(".project-card");
+          const modal = document.getElementById("project-modal");
+          if (!modal || projectCards.length === 0) return;
+
+          const modalCloseBtn = modal.querySelector(".modal-close-btn");
+          const modalImage = document.getElementById("modal-project-image");
+          const modalTitle = document.getElementById("modal-project-title");
+          const modalDescription = document.getElementById(
+            "modal-project-description",
+          );
+
+          projectCards.forEach((card) => {
+            card.addEventListener("click", () => {
+              const projectImageSrc = card.querySelector("img").src;
+              const projectTitleText = card.querySelector("h3").textContent;
+              const projectDescriptionText =
+                card.querySelector("p").textContent;
+
+              modalImage.src = projectImageSrc;
+              modalTitle.textContent = projectTitleText;
+              modalDescription.textContent = projectDescriptionText;
+
+              modal.classList.add("active");
+              body.style.overflow = "hidden";
+            });
+          });
+
+          if (modalCloseBtn) {
+            modalCloseBtn.addEventListener("click", () => {
+              modal.classList.remove("active");
+              body.style.overflow = "auto";
+            });
+          }
+
+          window.addEventListener("click", (event) => {
+            if (event.target === modal) {
+              modal.classList.remove("active");
+              body.style.overflow = "auto";
+            }
+          });
+
+          window.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && modal.classList.contains("active")) {
+              modal.classList.remove("active");
+              body.style.overflow = "auto";
+            }
+          });
+        }
+
+        // Contact Form Submission with EmailJS
+        function setupContactForm() {
+          const contactForm = document.getElementById("contact-form");
+          if (!contactForm) return;
+
+          // Replace with your actual EmailJS User ID, Service ID, and Template ID
+          const EMAILJS_USER_ID = "YOUR_USER_ID";
+          const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+          const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+          if (EMAILJS_USER_ID === "YOUR_USER_ID") {
+            console.warn(
+              "EmailJS User ID is not set. Contact form will not work.",
+            );
+            // Optionally, disable the form or show a message to the user
+            const submitBtn = contactForm.querySelector(
+              'button[type="submit"]',
+            );
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = "Setup Required";
+            }
+            // Add a message within the form
+            const messageDiv = document.createElement("p");
+            messageDiv.textContent =
+              "Contact form is currently under setup. Please use other contact methods.";
+            messageDiv.style.color = "var(--accent-color-1)"; // Use a theme color
+            messageDiv.style.textAlign = "center";
+            messageDiv.style.marginTop = "1rem";
+            contactForm.appendChild(messageDiv);
+            return;
+          }
+
+          // Initialize EmailJS SDK
+          emailjs.init(EMAILJS_USER_ID);
+
+          contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.innerHTML;
+            submitButton.disabled = true;
+            submitButton.innerHTML =
+              '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+            emailjs
+              .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, this)
+              .then(
+                () => {
+                  submitButton.innerHTML =
+                    '<i class="fas fa-check-circle"></i> Message Sent!';
+                  setTimeout(() => {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalButtonText;
+                    contactForm.reset();
+                  }, 3000);
+                },
+                (error) => {
+                  console.error("EmailJS send failed:", error);
+                  submitButton.innerHTML =
+                    '<i class="fas fa-exclamation-circle"></i> Sending Failed';
+                  setTimeout(() => {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalButtonText;
+                  }, 3000);
+                },
+              );
+          });
+        }
+
+        // Initialize all functionalities
+        setupMobileMenu();
+        setupSmoothScroll();
+        setupNavbarScrollBehavior(); // Includes initial call to highlightActiveLink via scroll event
+        setupThemeToggle();
+        fetchGitHubRepos();
+        animateSkillBars();
+        animateTimelineItems();
+        animateSectionsOnScroll();
+        setupProjectModal();
+        setupContactForm(); // Add this call
+
+        // Initial call for active link highlighting if not covered by scroll behavior setup
+        highlightActiveLink();
+      }); // End of DOMContentLoaded
+    </script>
+  </body>
+</html>

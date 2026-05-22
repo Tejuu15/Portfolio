@@ -1,0 +1,1444 @@
+/* Reset & Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 18px; /* Increased base font size */
+    width: 100%; 
+    height: 100%;
+}
+
+body, html {
+    font-family: 'Poppins', 'Inter', sans-serif; /* Added Inter, Poppins first */
+    min-height: 100vh; 
+    width: 100%;
+    overflow-x: hidden;
+    /* Dark Mode Base Colors */
+    color: #f1f1f1; 
+    background-color: #0a0a23; 
+    line-height: 1.8; /* Increased line height */
+    position: relative; 
+    opacity: 1 !important; 
+    visibility: visible !important; 
+}
+
+/* Video Background & Overlay */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    object-fit: cover;
+    filter: brightness(0.2) blur(8px); /* Adjusted for new base */
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 35, 0.75); /* Adjusted for new base */
+    z-index: -1;
+}
+
+/* Navigation Bar */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 1.2rem 3%; /* Increased padding */
+    background: rgba(10, 10, 35, 0.65); /* Darker, less transparent */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(79, 195, 247, 0.2); /* Accent color border */
+    z-index: 1000;
+    transition: top 0.3s ease-in-out, background-color 0.3s ease;
+}
+
+.nav-logo {
+    font-size: 1.8rem; /* Increased logo size */
+    font-weight: bold;
+    color: #f1f1f1;
+    text-decoration: none;
+}
+.nav-logo span {
+    color: #4fc3f7; /* Accent color */
+}
+
+
+.navbar-right-group {
+    display: flex;
+    align-items: center;
+    gap: 2rem; /* Increased gap */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem; /* Increased gap */
+}
+
+.nav-links a {
+    color: #f1f1f1; /* Light text for dark mode */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem; /* Increased font size */
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2.5px; /* Thicker underline */
+    bottom: -2px; /* Adjusted position */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4fc3f7; /* Accent color */
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #4fc3f7; /* Accent color */
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+/* Theme Switcher */
+#theme-toggle-button {
+    background: none;
+    border: none;
+    color: #f1f1f1; /* Light icon for dark mode */
+    cursor: pointer;
+    font-size: 1.5rem; /* Increased icon size */
+    padding: 0.6rem; /* Increased padding */
+    border-radius: 50%;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+#theme-toggle-button:hover {
+    color: #4fc3f7; /* Accent color */
+    background-color: rgba(79, 195, 247, 0.1); /* Accent color background */
+}
+
+.nav-toggle i {
+    width: 32px; /* Increased size */
+    height: 32px; /* Increased size */
+    color: #f1f1f1; /* Light icon for dark mode */
+}
+
+/* Main Content Area */
+main {
+    padding-top: 85px; /* Adjusted for increased navbar height */
+}
+
+/* Hero Section */
+#hero {
+    min-height: calc(100vh - 85px); 
+    display: flex; 
+    align-items: center;
+    justify-content: center; /* Center the .hero-content container */
+    padding: 4rem 5%;
+    position: relative;
+    overflow: hidden;
+    /* text-align: left; /* Removed from here, apply to .hero-text */
+}
+
+/* Removed name-slash specific styles as class is removed */
+.name-slash { /* This was for the old hero title, main-title is used now */
+    /* ... existing styles ... */
+    /* Consider removing or repurposing if not used */
+    display: none; /* Hide if not used */
+}
+.name-slash::after {
+    /* ... existing styles ... */
+    display: none; /* Hide if not used */
+}
+
+
+.main-title { /* Styling for "Tejuu" */
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    color: #f1f1f1;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    opacity: 1;
+    letter-spacing: 1px;
+}
+
+.subtitle { /* Styling for "K M Tejamurthy" */
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 1.8rem); /* Responsive size */
+    color: #4fc3f7; /* Accent color */
+    margin-bottom: 2rem;
+    font-weight: 400;
+    /* animation: fadeInUp 1s ease-out 0.5s forwards; */ /* Re-enable later */
+    opacity: 1; /* Make sure it's visible */
+}
+
+
+.hero-content {
+    display: flex;
+    justify-content: space-between; /* Ensures text is left and visuals are right */
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; /* Or your preferred max-width */
+    margin: 0 auto;
+    padding: 50px 20px; /* Adjust padding as needed */
+    gap: 20px; /* Adds space between text and image columns */
+}
+
+.hero-text {
+    flex: 1; /* Takes up available space */
+    max-width: 60%; /* Adjust as needed, ensures text doesn't get too wide */
+    text-align: left; /* Explicitly align text to the left */
+}
+
+.hero-text .main-title,
+.hero-text .subtitle,
+.hero-text .tagline,
+.hero-text .about-intro,
+.hero-text .resume-download-btn-container,
+.hero-text .hero-contact-info {
+    text-align: left; /* Explicitly align these left */
+    margin-left: 0; /* Reset any auto margins that might center them */
+    margin-right: 0; /* Reset any auto margins that might center them */
+}
+
+.hero-text .resume-download-btn-container {
+    justify-content: flex-start; /* Align button to the left */
+}
+
+
+.hero-contact-info {
+    margin-top: 2rem; /* Increased margin */
+    display: flex;
+    flex-direction: column; /* Stack contact items */
+    gap: 0.8rem; /* Space between items */
+    align-items: flex-start; /* Align items to the left */
+}
+
+.hero-contact-info span,
+.hero-contact-info span a {
+    display: inline-flex; /* Align icon and text */
+    align-items: center;
+    gap: 0.6rem; /* Space between icon and text */
+    font-size: 1.05rem; /* Slightly increased font size */
+    color: #d0d0d0; /* Light grey for dark mode */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.hero-contact-info span a:hover {
+    color: #4fc3f7; /* Accent color on hover */
+}
+
+.hero-contact-info i {
+    color: #4fc3f7; /* Accent color for icons */
+    font-size: 1.2rem; /* Icon size */
+    width: 20px; /* Ensure consistent icon alignment */
+    text-align: center;
+}
+
+body.light-mode .hero-contact-info span,
+body.light-mode .hero-contact-info span a {
+    color: #555555; /* Darker grey for light mode */
+}
+
+body.light-mode .hero-contact-info span a:hover {
+    color: #4fc3f7; /* Accent color on hover */
+}
+
+/* Removed #hero-logo styles as it's deleted from HTML */
+
+
+.tagline {
+    font-size: clamp(1.1rem, 3vw, 1.6rem); /* Increased size */
+    color: #cccccc; /* Lighter grey for dark mode */
+    margin-bottom: 2rem; /* Increased margin */
+    font-weight: 300;
+}
+
+.about-intro {
+    font-size: clamp(1rem, 2.5vw, 1.25rem); /* Increased size */
+    margin-bottom: 2.5rem; /* Increased margin */
+    color: #d0d0d0; /* Light grey for dark mode */
+    text-align: center; 
+    max-width: 700px; /* Control width */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Resume Download Button */
+.resume-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem; /* Increased gap */
+    padding: 1rem 2.2rem; /* Increased padding */
+    background-color: #4fc3f7; /* Accent color */
+    color: #0a0a23; /* Base dark color for text */
+    text-decoration: none;
+    font-weight: 700; /* Bolder */
+    border-radius: 50px; 
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1.1rem; /* Increased font size */
+    border: 1px solid transparent;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2rem; /* Increased margin */
+}
+
+.resume-download-btn-container { 
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1rem; /* Spacing */
+}
+
+
+.resume-download-btn i {
+    font-size: 1.3rem; /* Increased icon size */
+}
+
+.resume-download-btn:hover {
+    background-color: #3aa9e0; /* Darker accent */
+    transform: translateY(-4px) scale(1.05); /* Enhanced hover effect */
+    box-shadow: 0 8px 18px rgba(79, 195, 247, 0.35); /* Accent color shadow */
+}
+
+/* General Content Section Styling */
+.content-section {
+    padding: 5rem 5%;
+    max-width: 1300px;
+    margin: 4rem auto;
+    opacity: 1; 
+    transform: translateY(0); 
+    position: relative;
+    overflow: visible; 
+    background: rgba(10, 10, 35, 0.45); /* Slightly increased opacity */
+    border-radius: 20px; 
+    border: 1px solid rgba(79, 195, 247, 0.15); /* Slightly increased opacity */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Added subtle shadow to section box */
+}
+
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem; /* Increased margin */
+    position: relative; 
+}
+
+.section-header h2 {
+    font-family: 'Poppins', 'Roboto', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 3.8rem); /* Increased size */
+    color: #f1f1f1; /* Light text for dark mode */
+    margin-bottom: 0.8rem; /* Increased margin */
+    display: inline-block;
+    position: relative;
+    padding-bottom: 0.8rem; /* Increased padding */
+    font-weight: 700;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 80px; /* Wider underline */
+    height: 4px; /* Thicker underline */
+    background-color: #4fc3f7; /* Accent color */
+    border-radius: 3px;
+}
+
+/* Skills Section */
+/* New Skill Progress Bar Styles */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Wider cards */
+    gap: 40px; /* Increased gap */
+    max-width: 1300px; /* Increased max-width */
+    margin: 0 auto;
+    padding: 25px; /* Increased padding */
+}
+
+.skill-item {
+    background: rgba(20, 20, 45, 0.7); /* Darker, more distinct cards */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px; /* Slightly larger radius */
+    padding: 30px; /* Increased padding */
+    border: 1px solid rgba(79, 195, 247, 0.25); /* Accent border */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Softer shadow */
+    text-align: left;
+    opacity: 1; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(79, 195, 247, 0.2);
+}
+
+
+.skill-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px; /* Increased margin */
+}
+
+.skill-info i {
+    font-size: 2.5rem; /* Increased icon size */
+    color: #4fc3f7; /* Accent color */
+    margin-right: 18px; /* Increased margin */
+    width: 35px; 
+    text-align: center;
+}
+
+.skill-info h3 {
+    font-size: 1.5rem; /* Increased font size */
+    color: #f1f1f1; /* Light text */
+    font-weight: 600;
+    margin: 0;
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* Darker background */
+    border-radius: 30px; /* More rounded */
+    height: 24px; /* Increased height */
+    overflow: hidden;
+    margin-bottom: 10px; /* Increased margin */
+    border: 1px solid rgba(79, 195, 247, 0.2); /* Accent border */
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0; 
+    background-color: #4fc3f7; /* Accent color */
+    border-radius: 30px;
+    transition: width 1.5s cubic-bezier(0.25, 0.1, 0.25, 1); 
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.skill-percentage {
+    display: block;
+    text-align: right;
+    font-size: 1rem; /* Increased font size */
+    color: #d0d0d0; /* Light grey */
+    font-weight: 600;
+}
+
+/* Projects Section */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Wider cards */
+    gap: 2.5rem; /* Increased gap */
+}
+
+.project-card {
+    background: rgba(20, 20, 45, 0.7); /* Darker, more distinct cards */
+    border-radius: 18px; /* Larger radius */
+    overflow: hidden;
+    border: 1px solid rgba(79, 195, 247, 0.25); /* Accent border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    cursor: pointer; /* Add cursor pointer to indicate clickable */
+}
+
+.project-card img {
+    width: 100%;
+    height: 220px; /* Increased height */
+    object-fit: cover;
+    transition: transform 0.4s ease; /* Ensure this is present */
+}
+
+.project-card:hover img {
+    transform: scale(1.08); /* Zoom effect on hover */
+}
+
+.project-card h3 {
+    font-family: 'Poppins', 'Roboto', sans-serif;
+    font-size: 1.6rem; /* Increased font size */
+    color: #4fc3f7; /* Accent color */
+    margin: 1.5rem 1.8rem 0.8rem; /* Adjusted margins */
+}
+
+.project-card p {
+    font-size: 1.05rem; /* Increased font size */
+    color: #d0d0d0; /* Light grey */
+    padding: 0 1.8rem 1.8rem; /* Adjusted padding */
+    flex-grow: 1;
+    line-height: 1.7;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(79, 195, 247, 0.25); /* Accent color shadow */
+}
+
+/* Events Section - Placeholder, will be Achievements Timeline */
+/* ... existing styles ... */
+/* Consider updating this section's styling to match new scheme if it's kept or adapted */
+
+
+/* Contact Section */
+/* ... existing styles ... */
+/* Will be updated when form is added */
+
+
+/* GitHub Repositories Section */
+#github-repos {
+    padding: 80px 20px; /* Increased padding */
+    /* background-color: rgba(10, 10, 35, 0.8); */ /* Already handled by .content-section */
+}
+
+.repos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Wider cards */
+    gap: 30px; /* Increased gap */
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.repo-card {
+    background: rgba(20, 20, 45, 0.75); /* Darker, distinct cards */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 18px; /* Larger radius */
+    padding: 30px; /* Increased padding */
+    border: 1px solid rgba(79, 195, 247, 0.3); /* Accent border */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    color: #d0d0d0; /* Light grey */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+.repo-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(79, 195, 247, 0.3); /* Accent shadow */
+    border-color: rgba(79, 195, 247, 0.6); 
+}
+
+.repo-card h3 {
+    font-size: 1.5rem; /* Increased font size */
+    margin-bottom: 12px; /* Increased margin */
+    color: #4fc3f7; /* Accent color */
+}
+
+.repo-card h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.repo-card h3 a:hover {
+    color: #6acfff; /* Lighter accent */
+}
+
+.repo-card p {
+    font-size: 1rem; /* Increased font size */
+    line-height: 1.7;
+    margin-bottom: 18px; /* Increased margin */
+    flex-grow: 1; 
+}
+
+.repo-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem; /* Increased font size */
+    color: #b0b0b0; /* Lighter grey */
+    margin-top: 18px; 
+    padding-top: 18px; 
+    border-top: 1px solid rgba(79, 195, 247, 0.2); /* Accent border */
+}
+
+.repo-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* Increased gap */
+}
+
+.repo-meta i {
+    color: #4fc3f7; /* Accent color */
+    font-size: 1.1rem; /* Increased icon size */
+}
+
+.repo-link {
+    display: inline-block;
+    margin-top: auto; 
+    padding: 10px 18px; /* Increased padding */
+    background-color: #4fc3f7; /* Accent color */
+    color: #0a0a23; /* Base dark for text */
+    text-decoration: none;
+    border-radius: 10px; /* Larger radius */
+    font-weight: 600; /* Bolder */
+    transition: background-color 0.3s ease;
+    text-align: center;
+    font-size: 0.95rem; /* Increased font size */
+}
+
+.repo-link:hover {
+    background-color: #3aa9e0; /* Darker accent */
+}
+
+.loading-repos, .error-repos {
+    text-align: center;
+    font-size: 1.3rem; /* Increased font size */
+    color: #d0d0d0; 
+    padding: 25px; /* Increased padding */
+    width: 100%; 
+}
+
+/* Achievements Timeline Section */
+.timeline-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, rgba(79, 195, 247, 0.7), transparent);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+.timeline-item {
+    padding: 15px 0;
+    position: relative;
+    width: 45%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    box-sizing: border-box;
+}
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Alternating sides */
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: left;
+    padding-right: 30px;
+}
+
+.timeline-item:nth-child(even) {
+    left: 55%;
+    text-align: left;
+    padding-left: 30px;
+}
+
+/* Icon styling */
+.timeline-icon {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #0d1b3e, #1a2a5e);
+    border: 2px solid #4fc3f7;
+    top: 28px;
+    border-radius: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #4fc3f7;
+    box-shadow: 0 0 18px rgba(79, 195, 247, 0.5), 0 0 6px rgba(79, 195, 247, 0.3) inset;
+}
+
+.timeline-item:nth-child(odd) .timeline-icon {
+    right: -23px;
+    left: auto;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+    left: -23px;
+    right: auto;
+}
+
+/* Content card styling */
+.timeline-content {
+    padding: 22px 26px;
+    background: rgba(13, 20, 50, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #4fc3f7, transparent);
+    border-radius: 14px 14px 0 0;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(79, 195, 247, 0.2);
+    border-color: rgba(79, 195, 247, 0.6);
+}
+
+.timeline-image {
+    display: none;
+    width: 50%;
+    height: auto;
+}
+
+.timeline-date {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4fc3f7;
+    background: rgba(79, 195, 247, 0.1);
+    border: 1px solid rgba(79, 195, 247, 0.25);
+    border-radius: 20px;
+    padding: 3px 12px;
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+}
+
+.timeline-content h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.timeline-content p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #cdd8e3;
+    margin: 0;
+}
+
+/* Light Mode for Timeline */
+body.light-mode .timeline-container::before {
+    background: linear-gradient(to bottom, transparent, rgba(79, 195, 247, 0.6), transparent);
+}
+
+body.light-mode .timeline-icon {
+    background: linear-gradient(135deg, #e8f4fd, #ffffff);
+    color: #4fc3f7;
+    border-color: #4fc3f7;
+    box-shadow: 0 0 15px rgba(79, 195, 247, 0.4);
+}
+
+body.light-mode .timeline-content {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(79, 195, 247, 0.35);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    color: #333333;
+}
+body.light-mode .timeline-content:hover {
+    box-shadow: 0 14px 35px rgba(79, 195, 247, 0.18);
+    border-color: rgba(79, 195, 247, 0.6);
+}
+
+body.light-mode .timeline-date {
+    color: #0288d1;
+    background: rgba(79, 195, 247, 0.12);
+    border-color: rgba(79, 195, 247, 0.3);
+}
+
+body.light-mode .timeline-content h3 {
+    color: #0d1b3e;
+}
+
+body.light-mode .timeline-content p {
+    color: #37474f;
+}
+
+
+/* Responsive adjustments for timeline */
+@media screen and (max-width: 768px) {
+    .timeline-container::before {
+        left: 22px;
+        transform: none;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding-left: 60px;
+        padding-right: 10px;
+        text-align: left;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-icon,
+    .timeline-item:nth-child(even) .timeline-icon {
+        left: 0px;
+        right: auto;
+    }
+}
+
+/* Light Mode Adjustments */
+body.light-mode {
+    background-color: #ffffff; /* Light base */
+    color: #333333; /* Dark text */
+}
+
+body.light-mode #navbar {
+    background: rgba(245, 245, 250, 0.85); /* Light, slightly transparent */
+    border-bottom: 1px solid rgba(79, 195, 247, 0.3); /* Accent border */
+}
+
+body.light-mode #theme-toggle-button {
+    color: #333333; /* Dark icon */
+}
+body.light-mode #theme-toggle-button:hover {
+    color: #4fc3f7; /* Accent color */
+    background-color: rgba(79, 195, 247, 0.1);
+}
+
+
+body.light-mode .nav-logo {
+    color: #333333;
+}
+body.light-mode .nav-logo span {
+    color: #4fc3f7; /* Accent */
+}
+
+
+body.light-mode .overlay { /* Less prominent overlay for light mode */
+    background: rgba(230, 240, 255, 0.3); 
+}
+
+body.light-mode .main-title {
+    color: #222222; /* Darker for title */
+}
+body.light-mode .subtitle {
+    color: #4fc3f7; /* Accent remains */
+}
+
+body.light-mode .floating-circle {
+    box-shadow: 
+        0 0 30px rgba(79, 195, 247, 0.25), 
+        0 0 60px rgba(79, 195, 247, 0.15),
+        inset 0 0 20px rgba(79, 195, 247, 0.15);
+}
+/* Ensure pulseGlow animation for light mode uses appropriate shadow values if needed, or keep as is if subtle enough */
+
+
+body.light-mode .tagline {
+    color: #555555;
+}
+
+body.light-mode .about-intro {
+    color: #444444;
+}
+
+body.light-mode .resume-download-btn {
+    background-color: #4fc3f7; /* Accent color */
+    color: #ffffff; /* White text for contrast on accent */
+    border: 1px solid #4fc3f7;
+}
+
+body.light-mode .resume-download-btn:hover {
+    background-color: #3aa9e0; /* Darker accent */
+    box-shadow: 0 8px 18px rgba(79, 195, 247, 0.3);
+}
+
+body.light-mode .nav-links a {
+    color: #333333; /* Dark text */
+}
+
+body.light-mode .nav-links a:hover, body.light-mode .nav-links a.active {
+    color: #4fc3f7; /* Accent color */
+}
+body.light-mode .nav-links a::after {
+    background-color: #4fc3f7; /* Accent color */
+}
+
+
+body.light-mode .content-section {
+    background: rgba(245, 249, 255, 0.7); /* Light background for sections */
+    border: 1px solid rgba(79, 195, 247, 0.2); /* Subtle accent border */
+}
+
+body.light-mode .section-header h2 {
+    color: #2c3e50; /* Darker heading */
+}
+body.light-mode .section-header h2::after {
+    background-color: #4fc3f7; /* Accent color */
+}
+
+body.light-mode .skill-item {
+    background: rgba(255, 255, 255, 0.8); /* Lighter cards */
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    color: #333333;
+}
+body.light-mode .skill-item:hover {
+    box-shadow: 0 12px 25px rgba(79, 195, 247, 0.2);
+}
+body.light-mode .skill-info i {
+    color: #4fc3f7; /* Accent */
+}
+body.light-mode .skill-info h3 {
+    color: #333333;
+}
+body.light-mode .progress-bar-container {
+    background-color: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(79, 195, 247, 0.25);
+}
+body.light-mode .progress-bar-fill {
+    background-color: #4fc3f7; /* Accent */
+}
+body.light-mode .skill-percentage {
+    color: #555555;
+}
+
+
+body.light-mode .project-card {
+    background: rgba(255, 255, 255, 0.85); /* Lighter cards */
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    color: #333333;
+}
+body.light-mode .project-card:hover {
+    box-shadow: 0 12px 30px rgba(79, 195, 247, 0.2);
+}
+body.light-mode .project-card h3 {
+    color: #4fc3f7; /* Accent */
+}
+body.light-mode .project-card p {
+    color: #444444;
+}
+
+
+/* Light Mode for GitHub Repos */
+body.light-mode .repo-card {
+    background: rgba(255, 255, 255, 0.9); /* Lighter glassmorphism */
+    border: 1px solid rgba(79, 195, 247, 0.35);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    color: #333333;
+}
+
+body.light-mode .repo-card:hover {
+    border-color: rgba(79, 195, 247, 0.5);
+    box-shadow: 0 12px 28px rgba(79, 195, 247, 0.25);
+}
+
+
+body.light-mode .repo-card h3 {
+    color: #4fc3f7; /* Accent */
+}
+body.light-mode .repo-card h3 a:hover {
+    color: #3aa9e0; /* Darker Accent */
+}
+body.light-mode .repo-card p {
+    color: #444444;
+}
+body.light-mode .repo-meta {
+    color: #666666;
+    border-top: 1px solid rgba(79, 195, 247, 0.25);
+}
+body.light-mode .repo-meta i {
+    color: #4fc3f7; /* Accent */
+}
+body.light-mode .repo-link {
+    background-color: #4fc3f7; /* Accent */
+    color: #ffffff; /* White text */
+}
+body.light-mode .repo-link:hover {
+    background-color: #3aa9e0; /* Darker Accent */
+}
+
+/* Contact Form Styles */
+.contact-form {
+    max-width: 700px;
+    margin: 2.5rem auto; /* Increased margin */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Increased gap */
+}
+
+.form-group {
+    width: 100%;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 1rem 1.2rem; /* Increased padding */
+    border-radius: 10px; /* Rounded corners */
+    border: 1px solid rgba(79, 195, 247, 0.4); /* Accent border */
+    background-color: rgba(10, 10, 35, 0.5); /* Dark, semi-transparent */
+    color: #f1f1f1; /* Light text */
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem; /* Increased font size */
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.contact-form input[type="text"]::placeholder,
+.contact-form input[type="email"]::placeholder,
+.contact-form textarea::placeholder {
+    color: #a0a0a0; /* Lighter placeholder text */
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #4fc3f7; /* Accent color on focus */
+    background-color: rgba(10, 10, 35, 0.7);
+    box-shadow: 0 0 10px rgba(79, 195, 247, 0.3);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px; /* Taller textarea */
+}
+
+.form-submit-btn {
+    padding: 1rem 2.5rem; /* Increased padding */
+    font-size: 1.15rem; /* Increased font size */
+    font-weight: 600;
+    background-color: #4fc3f7; /* Accent color */
+    color: #0a0a23; /* Base dark for text */
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    align-self: center; /* Center button */
+    border-radius: 50px; /* Pill shape */
+}
+
+.form-submit-btn:hover {
+    background-color: #3aa9e0; /* Darker accent */
+    transform: translateY(-3px);
+}
+
+.contact-methods {
+    margin-top: 3rem; /* Increased margin */
+    display: flex;
+    justify-content: center;
+    gap: 2rem; /* Increased gap */
+    flex-wrap: wrap;
+}
+
+.contact-button {
+    padding: 0.9rem 2rem; /* Increased padding */
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem; /* Increased font size */
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem; /* Increased gap */
+    border: 1px solid transparent;
+}
+
+.email-btn {
+    background-color: #4fc3f7; /* Accent */
+    color: #0a0a23; /* Base dark for text */
+}
+.email-btn:hover {
+    background-color: #3aa9e0;
+    box-shadow: 0 6px 15px rgba(79, 195, 247, 0.3);
+}
+
+.github-btn {
+    background-color: #333; /* Standard GitHub color */
+    color: #f1f1f1;
+    border-color: #555;
+}
+.github-btn:hover {
+    background-color: #444;
+    border-color: #777;
+    box-shadow: 0 6px 15px rgba(80, 80, 80, 0.3);
+}
+
+/* Light Mode for Contact Form */
+body.light-mode .contact-form input[type="text"],
+body.light-mode .contact-form input[type="email"],
+body.light-mode .contact-form textarea {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333333;
+    border: 1px solid rgba(79, 195, 247, 0.5); /* Accent border, slightly more visible */
+}
+
+body.light-mode .contact-form input[type="text"]::placeholder,
+body.light-mode .contact-form input[type="email"]::placeholder,
+body.light-mode .contact-form textarea::placeholder {
+    color: #777777;
+}
+
+body.light-mode .contact-form input[type="text"]:focus,
+body.light-mode .contact-form input[type="email"]:focus,
+body.light-mode .contact-form textarea:focus {
+    background-color: #ffffff;
+    border-color: #4fc3f7;
+    box-shadow: 0 0 10px rgba(79, 195, 247, 0.25);
+}
+
+body.light-mode .form-submit-btn {
+    background-color: #4fc3f7; /* Accent */
+    color: #ffffff; /* White text */
+}
+body.light-mode .form-submit-btn:hover {
+    background-color: #3aa9e0;
+}
+
+body.light-mode .email-btn {
+    background-color: #4fc3f7; /* Accent */
+    color: #ffffff; /* White text */
+}
+body.light-mode .email-btn:hover {
+    background-color: #3aa9e0;
+}
+
+body.light-mode .github-btn {
+    background-color: #f0f0f0; /* Lighter GitHub button */
+    color: #333333;
+    border-color: #ddd;
+}
+body.light-mode .github-btn:hover {
+    background-color: #e0e0e0;
+    border-color: #ccc;
+}
+
+/* Project Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000; /* Above everything else */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if content is too long */
+    background-color: rgba(10, 10, 35, 0.85); /* Dark overlay - matches dark theme base */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding-top: 60px; /* Space from top */
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out, visibility 0s linear 0.4s;
+    visibility: hidden;
+}
+
+.modal.active {
+    display: block; /* Or flex/grid if needed for centering */
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease-in-out, visibility 0s linear 0s;
+}
+
+.modal-content {
+    background-color: #0f0f2a; /* Slightly lighter than base for contrast */
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid rgba(79, 195, 247, 0.3); /* Accent border */
+    border-radius: 15px;
+    width: 80%;
+    max-width: 700px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform: scale(0.95) translateY(-20px);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+}
+
+.modal.active .modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.modal-close-btn {
+    color: #aaa;
+    position: absolute; /* Position relative to modal-content */
+    top: 15px;
+    right: 20px;
+    font-size: 32px; /* Larger close button */
+    font-weight: bold;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus {
+    color: #4fc3f7; /* Accent color on hover */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modal-project-image {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(79, 195, 247, 0.2);
+}
+
+#modal-project-title {
+    font-size: 2rem; /* Larger title */
+    color: #4fc3f7; /* Accent color */
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+#modal-project-description {
+    font-size: 1.1rem; /* Larger description */
+    color: #d0d0d0; /* Light grey */
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* NEW: Hero Visuals (Image and Floating Circle) */
+.hero-visuals-right {
+    flex: 0 0 auto; /* Prevents growing or shrinking, takes content width */
+    display: flex;
+    flex-direction: column; /* Stack image and (removed) circle if it were present */
+    align-items: center; /* Center items horizontally */
+    justify-content: center; /* Center items vertically */
+    position: relative; /* For potential future absolute positioning of elements within */
+    /* Add some margin if needed, e.g., margin-left: 20px; */
+}
+
+.hero-image-container {
+    position: relative;
+    width: 300px; /* Increased width */
+    height: 300px; /* Increased height, same as width for square */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: floatUpDownImage 3s ease-in-out infinite; /* Keep existing animation */
+}
+
+.hero-profile-img {
+    width: 100%; /* Fill the container */
+    height: 100%; /* Fill the container */
+    object-fit: cover;
+    border-radius: 12px; /* Changed from 50% to make it square with rounded corners */
+    border: 5px solid var(--accent-color); /* Keep existing border */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Keep existing shadow */
+}
+
+/* Ensure the floatUpDownImage animation is defined if not already */
+@keyframes floatUpDownImage {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Animations */
+.animate-fadeInUp {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-fadeInUp.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ensure sections that use this are initially hidden if JS handles visibility */
+.hidden-initially { /* Renamed from .content-section.hidden-initially for clarity */
+    opacity: 0;
+    /* transform: translateY(30px); /* Initial transform is now part of .animate-fadeInUp */
+}
+
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2.5rem 5%; /* Increased padding */
+    background: rgba(10, 10, 35, 0.85); /* Darker footer */
+    border-top: 1px solid rgba(79, 195, 247, 0.2); /* Accent border */
+    margin-top: 3rem; /* Space above footer */
+    color: #b0b0b0; /* Lighter grey */
+    font-size: 1rem; /* Increased font size */
+}
+
+body.light-mode footer {
+    background: rgba(240, 245, 250, 0.9); /* Light footer */
+    color: #555555; /* Darker grey */
+    border-top: 1px solid rgba(79, 195, 247, 0.25);
+}
+
+/* Scrollbar Styling (Optional, for aesthetics) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a23; /* Dark base */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4fc3f7; /* Accent color */
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3aa9e0; /* Darker accent */
+}
+
+body.light-mode ::-webkit-scrollbar-track {
+    background: #f0f0f0; /* Light base */
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+    background: #4fc3f7; /* Accent color */
+}
+
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+    background: #3aa9e0; /* Darker accent */
+}
+
+/* Ensure no empty rules */
+/* .name-slash {} was removed or hidden */
+/* .name-slash::after {} was removed or hidden */
+
+/* Final check for any remaining opacity issues if body is not fully visible */
+body {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Contact Form Submit Button Spinner */
+.contact-form .form-submit-btn { /* More specific selector for the submit button */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.contact-form .form-submit-btn i.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 992px) {
+    .hero-image-container {
+        width: 250px; /* Adjusted size for tablets */
+        height: 250px;
+        margin-top: 20px; /* Add some space if needed */
+    }
+
+    .hero-content {
+        padding: 3rem 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center; /* Center text for smaller screens */
+    }
+
+    .hero-text {
+        align-items: center; /* Center text content */
+        margin-bottom: 30px; /* Add space between text and image */
+    }
+
+    .hero-visuals-right {
+        margin-left: 0; /* Reset margin */
+        align-self: center; /* Center the image container */
+    }
+
+    .hero-image-container {
+        width: 220px; /* Adjusted size for mobile */
+        height: 220px;
+        margin-top: 20px; /* Ensure space from text */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-image-container {
+        width: 180px; /* Further adjust for very small screens */
+        height: 180px;
+    }
+}
+.timeline-item:nth-child(odd) {
+    left: 0;
+    float: left;       /* ← ADD THIS */
+    clear: left;       /* ← ADD THIS */
+    text-align: left;
+    padding-right: 30px;
+}
+
+.timeline-item:nth-child(even) {
+    left: 55%;
+    float: left;       /* ← ADD THIS */
+    clear: right;      /* ← ADD THIS */
+    text-align: left;
+    padding-left: 30px;
+}
+.timeline-image {
+    display: block;         /* ← CHANGE from none */
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 14px;
+    border: 1px solid rgba(79, 195, 247, 0.2);
+}
+.timeline-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    overflow: hidden;  /* ← ADD THIS */
+}
+.timeline-item {
+    padding: 15px 0;
+    position: absolute;
+    width: 45%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    box-sizing: border-box;
+}
